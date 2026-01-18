@@ -1,0 +1,60 @@
+[时间] 2026-01-18 18:23:31
+[时间戳] 1768731811
+[IP地址] ::1
+[地理位置] 本地网络 / 内网 / 内网 / 内网
+[设备信息] {
+  "deviceBrand": "未知",
+  "deviceModel": "未知",
+  "deviceType": "未知",
+  "osName": "Windows",
+  "osVersion": "10",
+  "browserName": "Chrome",
+  "browserVersion": "143.0.0.0",
+  "browserMajor": "143",
+  "engineName": "Blink",
+  "engineVersion": "143.0.0.0",
+  "cpuArchitecture": "amd64",
+  "screenWidth": 1280,
+  "screenHeight": 800,
+  "screenAvailWidth": 1280,
+  "screenAvailHeight": 752,
+  "devicePixelRatio": 1.5,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "language": "zh-CN",
+  "platform": "Win32",
+  "cookieEnabled": true,
+  "onLine": true
+}
+[User Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+================================================================================
+
+[时间] 2026-01-18 18:23:59
+[时间戳] 1768731839
+[IP地址] ::1
+[地理位置] 本地网络 / 内网 / 内网 / 内网
+[设备信息] {
+  "deviceBrand": "未知",
+  "deviceModel": "未知",
+  "deviceType": "未知",
+  "osName": "Windows",
+  "osVersion": "10",
+  "browserName": "Edge",
+  "browserVersion": "143.0.0.0",
+  "browserMajor": "143",
+  "engineName": "Blink",
+  "engineVersion": "143.0.0.0",
+  "cpuArchitecture": "amd64",
+  "screenWidth": 1280,
+  "screenHeight": 800,
+  "screenAvailWidth": 1280,
+  "screenAvailHeight": 752,
+  "devicePixelRatio": 1.5,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+  "language": "zh-CN",
+  "platform": "Win32",
+  "cookieEnabled": true,
+  "onLine": true
+}
+[User Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0
+================================================================================
+

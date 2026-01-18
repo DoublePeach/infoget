@@ -1,0 +1,21 @@
+{
+  "name": "infoget",
+  "version": "1.0.0",
+  "description": "设备信息采集项目 - 前端自动采集设备信息，后端存储到本地文件",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "device-info",
+    "ua-parser",
+    "ip-geolocation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
