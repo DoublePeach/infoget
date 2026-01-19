@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设备信息管理后台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 24px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 24px;
+            color: #333;
+        }
+        
+        /* 统计卡片 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        /* 搜索栏 */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-bar input,
+        .search-bar select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        /* 表格 */
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .link {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .link:hover {
+            text-decoration: underline;
+        }
+        
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .pagination button {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .pagination button:hover:not(:disabled) {
+            background: #f8f9fa;
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination .current {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        /* 详情弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .info-section {
+            margin-bottom: 24px;
+        }
+        
+        .info-section h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #333;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #007bff;
+        }
+        
+        .info-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .info-value {
+            color: #333;
+        }
+        
+        .info-desc {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+        
+        .json-view {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>设备信息管理后台</h1>
+        
+        <!-- 统计卡片 -->
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <h3>总记录数</h3>
+                <div class="value" id="statTotal">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>微信访问</h3>
+                <div class="value" id="statWechat">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>移动端</h3>
+                <div class="value" id="statMobile">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>今日新增</h3>
+                <div class="value" id="statToday">-</div>
+            </div>
+        </div>
+        
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+            <input type="text" id="searchIP" placeholder="搜索IP地址">
+            <input type="text" id="searchBrand" placeholder="搜索设备品牌">
+            <select id="filterOS">
+                <option value="">全部操作系统</option>
+                <option value="iOS">iOS</option>
+                <option value="Android">Android</option>
+                <option value="Windows">Windows</option>
+                <option value="macOS">macOS</option>
+                <option value="Linux">Linux</option>
+            </select>
+            <select id="filterBrowser">
+                <option value="">全部浏览器</option>
+                <option value="Safari">Safari</option>
+                <option value="Chrome">Chrome</option>
+                <option value="WeChat">WeChat</option>
+                <option value="Firefox">Firefox</option>
+            </select>
+            <select id="filterWechat">
+                <option value="">全部</option>
+                <option value="true">仅微信</option>
+                <option value="false">非微信</option>
+            </select>
+            <button class="btn" onclick="loadData()">搜索</button>
+        </div>
+        
+        <!-- 表格 -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>时间</th>
+                        <th>IP地址</th>
+                        <th>地理位置</th>
+                        <th>设备品牌</th>
+                        <th>设备型号</th>
+                        <th>操作系统</th>
+                        <th>浏览器</th>
+                        <th>屏幕</th>
+                        <th>环境</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="11" class="loading">加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 分页 -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+    
+    <!-- 详情弹窗 -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>设备信息详情</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentPage = 1;
+        const pageSize = 20;
+        
+        // 设备品牌型号解释映射
+        const deviceBrandMap = {
+            'Apple': {
+                name: '苹果',
+                models: {
+                    'iPhone': 'iPhone手机',
+                    'iPad': 'iPad平板',
+                    'iPod': 'iPod音乐播放器',
+                    'Mac': 'Mac电脑'
+                }
+            },
+            'Samsung': {
+                name: '三星',
+                models: {
+                    'Galaxy': 'Galaxy系列',
+                    'Note': 'Note系列',
+                    'S': 'S系列'
+                }
+            },
+            'Huawei': {
+                name: '华为',
+                models: {
+                    'Mate': 'Mate系列',
+                    'P': 'P系列',
+                    'nova': 'nova系列',
+                    'Honor': '荣耀系列'
+                }
+            },
+            'Xiaomi': {
+                name: '小米',
+                models: {
+                    'Mi': '小米系列',
+                    'Redmi': '红米系列'
+                }
+            },
+            'OPPO': {
+                name: 'OPPO',
+                models: {
+                    'Find': 'Find系列',
+                    'Reno': 'Reno系列'
+                }
+            },
+            'vivo': {
+                name: 'vivo',
+                models: {
+                    'X': 'X系列',
+                    'Y': 'Y系列'
+                }
+            }
+        };
+        
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/admin/stats');
+                const result = await res.json();
+                if (result.code === 200) {
+                    document.getElementById('statTotal').textContent = result.data.total;
+                    document.getElementById('statWechat').textContent = result.data.wechat;
+                    document.getElementById('statMobile').textContent = result.data.mobile;
+                    document.getElementById('statToday').textContent = result.data.today;
+                }
+            } catch (error) {
+                console.error('加载统计失败:', error);
+            }
+        }
+        
+        // 加载列表数据
+        async function loadData(page = 1) {
+            currentPage = page;
+            const params = new URLSearchParams({
+                page: page,
+                pageSize: pageSize
+            });
+            
+            const ip = document.getElementById('searchIP').value.trim();
+            const brand = document.getElementById('searchBrand').value.trim();
+            const os = document.getElementById('filterOS').value;
+            const browser = document.getElementById('filterBrowser').value;
+            const wechat = document.getElementById('filterWechat').value;
+            
+            if (ip) params.append('ip', ip);
+            if (brand) params.append('deviceBrand', brand);
+            if (os) params.append('osName', os);
+            if (browser) params.append('browserName', browser);
+            if (wechat) params.append('isWechat', wechat);
+            
+            try {
+                const res = await fetch(`/api/admin/list?${params}`);
+                const result = await res.json();
+                
+                if (result.code === 200) {
+                    renderTable(result.data.list);
+                    renderPagination(result.data.pagination);
+                } else {
+                    document.getElementById('tableBody').innerHTML = 
+                        `<tr><td colspan="11" class="loading">${result.msg}</td></tr>`;
+                }
+            } catch (error) {
+                document.getElementById('tableBody').innerHTML = 
+                    `<tr><td colspan="11" class="loading">加载失败: ${error.message}</td></tr>`;
+            }
+        }
+        
+        // 渲染表格
+        function renderTable(list) {
+            if (list.length === 0) {
+                document.getElementById('tableBody').innerHTML = 
+                    '<tr><td colspan="11" class="loading">暂无数据</td></tr>';
+                return;
+            }
+            
+            const html = list.map(item => `
+                <tr>
+                    <td>${item.id}</td>
+                    <td>${formatDateTime(item.created_at)}</td>
+                    <td>${item.ip_address || '-'}</td>
+                    <td>${formatLocation(item)}</td>
+                    <td>${item.device_brand || '-'}</td>
+                    <td>${item.device_model || '-'}</td>
+                    <td>${item.os_name || '-'} ${item.os_version || ''}</td>
+                    <td>${item.browser_name || '-'} ${item.browser_version || ''}</td>
+                    <td>${item.screen_width || 0}×${item.screen_height || 0}</td>
+                    <td>
+                        ${item.is_wechat ? '<span class="badge badge-success">微信</span>' : ''}
+                        ${item.is_mobile ? '<span class="badge badge-info">移动</span>' : ''}
+                    </td>
+                    <td>
+                        <a class="link" onclick="showDetail(${item.id})">查看详情</a>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('tableBody').innerHTML = html;
+        }
+        
+        // 渲染分页
+        function renderPagination(pagination) {
+            const { page, totalPages } = pagination;
+            let html = '';
+            
+            html += `<button onclick="loadData(1)" ${page === 1 ? 'disabled' : ''}>首页</button>`;
+            html += `<button onclick="loadData(${page - 1})" ${page === 1 ? 'disabled' : ''}>上一页</button>`;
+            
+            const start = Math.max(1, page - 2);
+            const end = Math.min(totalPages, page + 2);
+            
+            for (let i = start; i <= end; i++) {
+                html += `<button class="${i === page ? 'current' : ''}" onclick="loadData(${i})">${i}</button>`;
+            }
+            
+            html += `<button onclick="loadData(${page + 1})" ${page === totalPages ? 'disabled' : ''}>下一页</button>`;
+            html += `<button onclick="loadData(${totalPages})" ${page === totalPages ? 'disabled' : ''}>末页</button>`;
+            html += `<span style="margin-left: 12px;">共 ${pagination.total} 条，第 ${page}/${totalPages} 页</span>`;
+            
+            document.getElementById('pagination').innerHTML = html;
+        }
+        
+        // 显示详情
+        async function showDetail(id) {
+            const modal = document.getElementById('detailModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            modal.classList.add('active');
+            modalBody.innerHTML = '<div class="loading">加载中...</div>';
+            
+            try {
+                const res = await fetch(`/api/admin/detail/${id}`);
+                const result = await res.json();
+                
+                if (result.code === 200) {
+                    renderDetail(result.data);
+                } else {
+                    modalBody.innerHTML = `<div class="loading">${result.msg}</div>`;
+                }
+            } catch (error) {
+                modalBody.innerHTML = `<div class="loading">加载失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 渲染详情
+        function renderDetail(data) {
+            const html = `
+                ${renderInfoSection('基本信息', [
+                    ['记录ID', data.id],
+                    ['创建时间', formatDateTime(data.created_at)],
+                    ['Unix时间戳', data.timestamp, '自1970年1月1日以来的秒数'],
+                    ['IP地址', data.ip_address, '客户端真实IP地址'],
+                ])}
+                
+                ${renderInfoSection('地理位置', [
+                    ['国家', data.country],
+                    ['地区/省份', data.region],
+                    ['城市', data.city],
+                    ['运营商', data.isp, '网络服务提供商'],
+                ])}
+                
+                ${renderInfoSection('设备信息', [
+                    ['设备品牌', formatDeviceBrand(data.device_brand), getDeviceBrandDesc(data.device_brand)],
+                    ['设备型号', formatDeviceModel(data.device_brand, data.device_model), getDeviceModelDesc(data.device_brand, data.device_model)],
+                    ['设备类型', formatDeviceType(data.device_type), getDeviceTypeDesc(data.device_type)],
+                ])}
+                
+                ${renderInfoSection('操作系统', [
+                    ['系统名称', data.os_name],
+                    ['系统版本', data.os_version],
+                ])}
+                
+                ${renderInfoSection('浏览器信息', [
+                    ['浏览器名称', data.browser_name],
+                    ['浏览器版本', data.browser_version],
+                    ['主版本号', data.browser_major],
+                    ['引擎名称', data.engine_name, '浏览器渲染引擎'],
+                    ['引擎版本', data.engine_version],
+                ])}
+                
+                ${renderInfoSection('CPU和硬件', [
+                    ['CPU架构', data.cpu_architecture, '处理器架构类型（如arm、x64）'],
+                    ['CPU核心数', data.cpu_cores, '逻辑处理器核心数'],
+                    ['设备内存', data.device_memory ? data.device_memory + ' GB' : '未知', '设备RAM容量（Chrome等浏览器支持）'],
+                ])}
+                
+                ${renderInfoSection('屏幕信息', [
+                    ['屏幕宽度', data.screen_width ? data.screen_width + ' 像素' : '-'],
+                    ['屏幕高度', data.screen_height ? data.screen_height + ' 像素' : '-'],
+                    ['可用宽度', data.screen_avail_width ? data.screen_avail_width + ' 像素' : '-'],
+                    ['可用高度', data.screen_avail_height ? data.screen_avail_height + ' 像素' : '-'],
+                    ['设备像素比', data.device_pixel_ratio, '物理像素与逻辑像素的比值，值越大屏幕越清晰'],
+                    ['颜色深度', data.color_depth ? data.color_depth + ' 位' : '-', '屏幕颜色位数'],
+                    ['像素深度', data.pixel_depth ? data.pixel_depth + ' 位' : '-'],
+                ])}
+                
+                ${renderInfoSection('视口信息', [
+                    ['视口宽度', data.viewport_width ? data.viewport_width + ' 像素' : '-', '浏览器可见区域宽度'],
+                    ['视口高度', data.viewport_height ? data.viewport_height + ' 像素' : '-', '浏览器可见区域高度'],
+                ])}
+                
+                ${renderInfoSection('时区和语言', [
+                    ['时区', data.timezone, '设备所在时区'],
+                    ['时区偏移', data.timezone_offset ? formatTimezoneOffset(data.timezone_offset) : '-', '相对于UTC的分钟偏移'],
+                    ['主要语言', data.language, '浏览器主要语言设置'],
+                    ['语言偏好', data.languages ? JSON.stringify(data.languages) : '-', '所有语言偏好列表（按优先级）'],
+                ])}
+                
+                ${renderInfoSection('网络信息', [
+                    ['连接类型', data.connection_type, '网络连接类型（wifi、cellular等）'],
+                    ['有效类型', data.connection_effective_type, '网络有效类型（4g、3g等）'],
+                    ['在线状态', data.is_online ? '在线' : '离线'],
+                ])}
+                
+                ${renderInfoSection('设备指纹', [
+                    ['Canvas指纹哈希', data.canvas_fingerprint_hash || '-', 'Canvas指纹的哈希值，用于设备识别'],
+                    ['WebGL GPU厂商', data.webgl_vendor || '-', 'GPU制造商'],
+                    ['WebGL GPU渲染器', data.webgl_renderer || '-', 'GPU型号'],
+                ])}
+                
+                ${renderInfoSection('环境信息', [
+                    ['协议', data.protocol, 'HTTP或HTTPS'],
+                    ['是否微信', data.is_wechat ? '是' : '否', '是否在微信内置浏览器中访问'],
+                    ['是否移动端', data.is_mobile ? '是' : '否', '是否为移动设备'],
+                ])}
+                
+                ${renderInfoSection('完整数据', [
+                    ['JSON数据', data.full_data ? '<div class="json-view">' + JSON.stringify(data.full_data, null, 2) + '</div>' : '-'],
+                ])}
+            `;
+            
+            document.getElementById('modalBody').innerHTML = html;
+        }
+        
+        // 渲染信息区块
+        function renderInfoSection(title, items) {
+            const rows = items.map(([label, value, desc]) => `
+                <div class="info-row">
+                    <div class="info-label">${label}</div>
+                    <div class="info-value">
+                        ${value || '-'}
+                        ${desc ? `<div class="info-desc">${desc}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            return `
+                <div class="info-section">
+                    <h3>${title}</h3>
+                    ${rows}
+                </div>
+            `;
+        }
+        
+        // 格式化日期时间
+        function formatDateTime(str) {
+            if (!str) return '-';
+            const date = new Date(str);
+            return date.toLocaleString('zh-CN');
+        }
+        
+        // 格式化地理位置
+        function formatLocation(item) {
+            const parts = [];
+            if (item.country) parts.push(item.country);
+            if (item.city) parts.push(item.city);
+            return parts.length > 0 ? parts.join(' / ') : '-';
+        }
+        
+        // 格式化设备品牌
+        function formatDeviceBrand(brand) {
+            if (!brand || brand === '未知') return '-';
+            const brandInfo = deviceBrandMap[brand];
+            return brandInfo ? `${brand} (${brandInfo.name})` : brand;
+        }
+        
+        // 获取设备品牌说明
+        function getDeviceBrandDesc(brand) {
+            if (!brand || brand === '未知') return '';
+            const brandInfo = deviceBrandMap[brand];
+            return brandInfo ? `品牌中文名：${brandInfo.name}` : '';
+        }
+        
+        // 格式化设备型号
+        function formatDeviceModel(brand, model) {
+            if (!model || model === '未知') return '-';
+            if (brand && deviceBrandMap[brand]) {
+                const brandInfo = deviceBrandMap[brand];
+                for (const [key, desc] of Object.entries(brandInfo.models || {})) {
+                    if (model.includes(key)) {
+                        return `${model} (${desc})`;
+                    }
+                }
+            }
+            return model;
+        }
+        
+        // 获取设备型号说明
+        function getDeviceModelDesc(brand, model) {
+            if (!model || model === '未知') return '';
+            if (brand && deviceBrandMap[brand]) {
+                const brandInfo = deviceBrandMap[brand];
+                for (const [key, desc] of Object.entries(brandInfo.models || {})) {
+                    if (model.includes(key)) {
+                        return `型号系列：${desc}`;
+                    }
+                }
+            }
+            return '';
+        }
+        
+        // 格式化设备类型
+        function formatDeviceType(type) {
+            const typeMap = {
+                'mobile': '移动设备',
+                'tablet': '平板电脑',
+                'desktop': '桌面电脑'
+            };
+            return typeMap[type] || type || '-';
+        }
+        
+        // 获取设备类型说明
+        function getDeviceTypeDesc(type) {
+            const descMap = {
+                'mobile': '智能手机等移动设备',
+                'tablet': 'iPad等平板设备',
+                'desktop': '台式机、笔记本等桌面设备'
+            };
+            return descMap[type] || '';
+        }
+        
+        // 格式化时区偏移
+        function formatTimezoneOffset(offset) {
+            const hours = Math.floor(Math.abs(offset) / 60);
+            const minutes = Math.abs(offset) % 60;
+            const sign = offset < 0 ? '+' : '-';
+            return `UTC${sign}${hours}:${minutes.toString().padStart(2, '0')}`;
+        }
+        
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+        
+        // 点击弹窗外部关闭
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // 回车搜索
+        document.getElementById('searchIP').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') loadData(1);
+        });
+        document.getElementById('searchBrand').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') loadData(1);
+        });
+        
+        // 初始化
+        loadStats();
+        loadData(1);
+    </script>
+</body>
+</html>

@@ -58,3 +58,741 @@
 [User Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0
 ================================================================================
 
+================================================================================
+[记录时间] 2026-01-18 18:55:44
+[Unix时间戳] 1768733744
+
+--- IP和地理位置信息 ---
+[IP地址] 127.0.0.1
+[地理位置] 本地网络 / 内网 / 内网 / 内网
+
+--- 环境信息 ---
+[协议] http
+[请求方法] POST
+[HTTP版本] 1.1
+[是否微信] 否
+[是否移动端] 否
+
+--- HTTP请求头信息 ---
+[User-Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+[Referer] http://localhost:3099/
+[Origin] http://localhost:3099
+[Host] localhost:3099
+[Accept-Language] zh-CN,zh;q=0.9
+[Accept-Encoding] gzip, deflate, br, zstd
+[Accept] */*
+[Connection] keep-alive
+[DNT] 未设置
+
+--- 完整设备信息（JSON格式） ---
+{
+  "device": {
+    "brand": "未知",
+    "model": "未知",
+    "type": "未知"
+  },
+  "os": {
+    "name": "Windows",
+    "version": "10"
+  },
+  "browser": {
+    "name": "Chrome",
+    "version": "143.0.0.0",
+    "major": "143",
+    "engine": {
+      "name": "Blink",
+      "version": "143.0.0.0"
+    }
+  },
+  "cpu": {
+    "architecture": "amd64",
+    "cores": 16,
+    "deviceMemory": 8
+  },
+  "screen": {
+    "width": 1280,
+    "height": 800,
+    "availWidth": 1280,
+    "availHeight": 752,
+    "pixelRatio": 1.5,
+    "colorDepth": 24,
+    "pixelDepth": 24,
+    "orientation": {
+      "angle": 0,
+      "type": "landscape-primary"
+    },
+    "refreshRate": null
+  },
+  "viewport": {
+    "viewportWidth": 1280,
+    "viewportHeight": 631,
+    "outerWidth": 1280,
+    "outerHeight": 752,
+    "scrollX": 0,
+    "scrollY": 0
+  },
+  "timezone": {
+    "timezone": "Etc/GMT-8",
+    "timezoneOffset": -480,
+    "timezoneOffsetHours": 8,
+    "localTime": "2026/1/18 18:55:43",
+    "localDate": "2026/1/18",
+    "localTimeString": "18:55:43",
+    "utcTime": "Sun, 18 Jan 2026 10:55:43 GMT"
+  },
+  "language": {
+    "language": "zh-CN",
+    "languageCode": "zh",
+    "countryCode": "CN",
+    "languages": [
+      "zh-CN",
+      "zh"
+    ],
+    "locale": "zh-CN"
+  },
+  "connection": {
+    "effectiveType": "4g",
+    "downlink": 0.75,
+    "rtt": 100,
+    "saveData": false,
+    "type": "未知"
+  },
+  "features": {
+    "localStorage": true,
+    "sessionStorage": true,
+    "indexedDB": true,
+    "geolocation": true,
+    "serviceWorker": true,
+    "webWorker": true,
+    "webSocket": true,
+    "webGL": true,
+    "webGL2": true,
+    "touchEvents": false,
+    "pointerEvents": true,
+    "fetch": true,
+    "promise": true,
+    "asyncFunction": true
+  },
+  "fingerprint": {
+    "canvas": {
+      "supported": true,
+      "fingerprint": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACWCAYAAABkW7XSAAAQAElEQVR4AeyaCXQUVdbHb/WSpLOyhS...",
+      "fingerprintHash": "370831f"
+    },
+    "webgl": {
+      "supported": true,
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxVertexAttribs": 16,
+      "maxViewportDims": {
+        "0": 32767,
+        "1": 32767
+      },
+      "aliasedLineWidthRange": {
+        "0": 1,
+        "1": 1
+      },
+      "aliasedPointSizeRange": {
+        "0": 1,
+        "1": 1024
+      },
+      "unmaskedVendor": "Google Inc. (Intel)",
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "performance": {
+    "supported": true,
+    "navigation": {
+      "type": 0,
+      "redirectCount": 0
+    },
+    "timing": {
+      "domContentLoaded": 245,
+      "loadComplete": 260,
+      "dnsTime": 0,
+      "connectTime": 2,
+      "requestTime": 44,
+      "responseTime": 5,
+      "domProcessingTime": 15
+    },
+    "memory": {
+      "usedJSHeapSize": 13862657,
+      "totalJSHeapSize": 18543601,
+      "jsHeapSizeLimit": 4294967296
+    }
+  },
+  "misc": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "cookieEnabled": true,
+    "maxTouchPoints": 0,
+    "referer": "直接访问",
+    "url": {
+      "full": "http://localhost:3099/",
+      "protocol": "http:",
+      "host": "localhost:3099",
+      "hostname": "localhost",
+      "pathname": "/",
+      "search": ""
+    }
+  }
+}
+
+================================================================================
+================================================================================
+[记录时间] 2026-01-18 18:55:56
+[Unix时间戳] 1768733756
+
+--- IP和地理位置信息 ---
+[IP地址] 127.0.0.1
+[地理位置] 本地网络 / 内网 / 内网 / 内网
+
+--- 环境信息 ---
+[协议] http
+[请求方法] POST
+[HTTP版本] 1.1
+[是否微信] 否
+[是否移动端] 否
+
+--- HTTP请求头信息 ---
+[User-Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0
+[Referer] http://localhost:3099/
+[Origin] http://localhost:3099
+[Host] localhost:3099
+[Accept-Language] zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+[Accept-Encoding] gzip, deflate, br, zstd
+[Accept] */*
+[Connection] keep-alive
+[DNT] 未设置
+
+--- 完整设备信息（JSON格式） ---
+{
+  "device": {
+    "brand": "未知",
+    "model": "未知",
+    "type": "未知"
+  },
+  "os": {
+    "name": "Windows",
+    "version": "10"
+  },
+  "browser": {
+    "name": "Edge",
+    "version": "143.0.0.0",
+    "major": "143",
+    "engine": {
+      "name": "Blink",
+      "version": "143.0.0.0"
+    }
+  },
+  "cpu": {
+    "architecture": "amd64",
+    "cores": 16,
+    "deviceMemory": 8
+  },
+  "screen": {
+    "width": 1280,
+    "height": 800,
+    "availWidth": 1280,
+    "availHeight": 752,
+    "pixelRatio": 1.5,
+    "colorDepth": 24,
+    "pixelDepth": 24,
+    "orientation": {
+      "angle": 0,
+      "type": "landscape-primary"
+    },
+    "refreshRate": null
+  },
+  "viewport": {
+    "viewportWidth": 1272,
+    "viewportHeight": 674,
+    "outerWidth": 1280,
+    "outerHeight": 752,
+    "scrollX": 0,
+    "scrollY": 0
+  },
+  "timezone": {
+    "timezone": "Etc/GMT-8",
+    "timezoneOffset": -480,
+    "timezoneOffsetHours": 8,
+    "localTime": "2026/1/18 18:55:56",
+    "localDate": "2026/1/18",
+    "localTimeString": "18:55:56",
+    "utcTime": "Sun, 18 Jan 2026 10:55:56 GMT"
+  },
+  "language": {
+    "language": "zh-CN",
+    "languageCode": "zh",
+    "countryCode": "CN",
+    "languages": [
+      "zh-CN",
+      "en",
+      "en-GB",
+      "en-US"
+    ],
+    "locale": "zh-CN"
+  },
+  "connection": {
+    "effectiveType": "4g",
+    "downlink": 10,
+    "rtt": 50,
+    "saveData": false,
+    "type": "未知"
+  },
+  "features": {
+    "localStorage": true,
+    "sessionStorage": true,
+    "indexedDB": true,
+    "geolocation": true,
+    "serviceWorker": true,
+    "webWorker": true,
+    "webSocket": true,
+    "webGL": true,
+    "webGL2": true,
+    "touchEvents": false,
+    "pointerEvents": true,
+    "fetch": true,
+    "promise": true,
+    "asyncFunction": true
+  },
+  "fingerprint": {
+    "canvas": {
+      "supported": true,
+      "fingerprint": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACWCAYAAABkW7XSAAAQAElEQVR4AeyaCXQUVdbHb/WSpLOyhS...",
+      "fingerprintHash": "370831f"
+    },
+    "webgl": {
+      "supported": true,
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxVertexAttribs": 16,
+      "maxViewportDims": {
+        "0": 32767,
+        "1": 32767
+      },
+      "aliasedLineWidthRange": {
+        "0": 1,
+        "1": 1
+      },
+      "aliasedPointSizeRange": {
+        "0": 1,
+        "1": 1024
+      },
+      "unmaskedVendor": "Google Inc. (Intel)",
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "performance": {
+    "supported": true,
+    "navigation": {
+      "type": 0,
+      "redirectCount": 0
+    },
+    "timing": {
+      "domContentLoaded": 184,
+      "loadComplete": 185,
+      "dnsTime": 0,
+      "connectTime": 0,
+      "requestTime": 21,
+      "responseTime": 3,
+      "domProcessingTime": 0
+    },
+    "memory": {
+      "usedJSHeapSize": 13027210,
+      "totalJSHeapSize": 17717462,
+      "jsHeapSizeLimit": 4294967296
+    }
+  },
+  "misc": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+    "platform": "Win32",
+    "cookieEnabled": true,
+    "maxTouchPoints": 0,
+    "referer": "直接访问",
+    "url": {
+      "full": "http://localhost:3099/",
+      "protocol": "http:",
+      "host": "localhost:3099",
+      "hostname": "localhost",
+      "pathname": "/",
+      "search": ""
+    }
+  }
+}
+
+================================================================================
+================================================================================
+[记录时间] 2026-01-19 08:55:26
+[Unix时间戳] 1768784126
+
+--- IP和地理位置信息 ---
+[IP地址] 127.0.0.1
+[地理位置] 本地网络 / 内网 / 内网 / 内网
+
+--- 环境信息 ---
+[协议] http
+[请求方法] POST
+[HTTP版本] 1.1
+[是否微信] 否
+[是否移动端] 否
+
+--- HTTP请求头信息 ---
+[User-Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+[Referer] http://localhost:3099/
+[Origin] http://localhost:3099
+[Host] localhost:3099
+[Accept-Language] zh-CN,zh;q=0.9
+[Accept-Encoding] gzip, deflate, br, zstd
+[Accept] */*
+[Connection] keep-alive
+[DNT] 未设置
+
+--- 完整设备信息（JSON格式） ---
+{
+  "device": {
+    "brand": "未知",
+    "model": "未知",
+    "type": "未知"
+  },
+  "os": {
+    "name": "Windows",
+    "version": "10"
+  },
+  "browser": {
+    "name": "Chrome",
+    "version": "143.0.0.0",
+    "major": "143",
+    "engine": {
+      "name": "Blink",
+      "version": "143.0.0.0"
+    }
+  },
+  "cpu": {
+    "architecture": "amd64",
+    "cores": 16,
+    "deviceMemory": 8
+  },
+  "screen": {
+    "width": 1280,
+    "height": 800,
+    "availWidth": 1280,
+    "availHeight": 752,
+    "pixelRatio": 1.5,
+    "colorDepth": 24,
+    "pixelDepth": 24,
+    "orientation": {
+      "angle": 0,
+      "type": "landscape-primary"
+    },
+    "refreshRate": null
+  },
+  "viewport": {
+    "viewportWidth": 1280,
+    "viewportHeight": 631,
+    "outerWidth": 1280,
+    "outerHeight": 752,
+    "scrollX": 0,
+    "scrollY": 0
+  },
+  "timezone": {
+    "timezone": "Etc/GMT-8",
+    "timezoneOffset": -480,
+    "timezoneOffsetHours": 8,
+    "localTime": "2026/1/19 08:55:25",
+    "localDate": "2026/1/19",
+    "localTimeString": "08:55:25",
+    "utcTime": "Mon, 19 Jan 2026 00:55:25 GMT"
+  },
+  "language": {
+    "language": "zh-CN",
+    "languageCode": "zh",
+    "countryCode": "CN",
+    "languages": [
+      "zh-CN",
+      "zh"
+    ],
+    "locale": "zh-CN"
+  },
+  "connection": {
+    "effectiveType": "4g",
+    "downlink": 0.7,
+    "rtt": 150,
+    "saveData": false,
+    "type": "未知"
+  },
+  "features": {
+    "localStorage": true,
+    "sessionStorage": true,
+    "indexedDB": true,
+    "geolocation": true,
+    "serviceWorker": true,
+    "webWorker": true,
+    "webSocket": true,
+    "webGL": true,
+    "webGL2": true,
+    "touchEvents": false,
+    "pointerEvents": true,
+    "fetch": true,
+    "promise": true,
+    "asyncFunction": true
+  },
+  "fingerprint": {
+    "canvas": {
+      "supported": true,
+      "fingerprint": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACWCAYAAABkW7XSAAAQAElEQVR4AeyaCXQUVdbHb/WSpLOyhS...",
+      "fingerprintHash": "370831f"
+    },
+    "webgl": {
+      "supported": true,
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxVertexAttribs": 16,
+      "maxViewportDims": {
+        "0": 32767,
+        "1": 32767
+      },
+      "aliasedLineWidthRange": {
+        "0": 1,
+        "1": 1
+      },
+      "aliasedPointSizeRange": {
+        "0": 1,
+        "1": 1024
+      },
+      "unmaskedVendor": "Google Inc. (Intel)",
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "performance": {
+    "supported": true,
+    "navigation": {
+      "type": 0,
+      "redirectCount": 0
+    },
+    "timing": {
+      "domContentLoaded": 394,
+      "loadComplete": 422,
+      "dnsTime": 0,
+      "connectTime": 0,
+      "requestTime": 32,
+      "responseTime": 12,
+      "domProcessingTime": 28
+    },
+    "memory": {
+      "usedJSHeapSize": 13562265,
+      "totalJSHeapSize": 18281457,
+      "jsHeapSizeLimit": 4294967296
+    }
+  },
+  "misc": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "cookieEnabled": true,
+    "maxTouchPoints": 0,
+    "referer": "直接访问",
+    "url": {
+      "full": "http://localhost:3099/",
+      "protocol": "http:",
+      "host": "localhost:3099",
+      "hostname": "localhost",
+      "pathname": "/",
+      "search": ""
+    }
+  }
+}
+
+================================================================================
+================================================================================
+[记录时间] 2026-01-19 08:57:51
+[Unix时间戳] 1768784271
+
+--- IP和地理位置信息 ---
+[IP地址] 127.0.0.1
+[地理位置] 本地网络 / 内网 / 内网 / 内网
+
+--- 环境信息 ---
+[协议] http
+[请求方法] POST
+[HTTP版本] 1.1
+[是否微信] 否
+[是否移动端] 否
+
+--- HTTP请求头信息 ---
+[User-Agent] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+[Referer] http://localhost:3099/
+[Origin] http://localhost:3099
+[Host] localhost:3099
+[Accept-Language] zh-CN,zh;q=0.9
+[Accept-Encoding] gzip, deflate, br, zstd
+[Accept] */*
+[Connection] keep-alive
+[DNT] 未设置
+
+--- 完整设备信息（JSON格式） ---
+{
+  "device": {
+    "brand": "未知",
+    "model": "未知",
+    "type": "未知"
+  },
+  "os": {
+    "name": "Windows",
+    "version": "10"
+  },
+  "browser": {
+    "name": "Chrome",
+    "version": "143.0.0.0",
+    "major": "143",
+    "engine": {
+      "name": "Blink",
+      "version": "143.0.0.0"
+    }
+  },
+  "cpu": {
+    "architecture": "amd64",
+    "cores": 16,
+    "deviceMemory": 8
+  },
+  "screen": {
+    "width": 1280,
+    "height": 800,
+    "availWidth": 1280,
+    "availHeight": 752,
+    "pixelRatio": 1.5,
+    "colorDepth": 24,
+    "pixelDepth": 24,
+    "orientation": {
+      "angle": 0,
+      "type": "landscape-primary"
+    },
+    "refreshRate": null
+  },
+  "viewport": {
+    "viewportWidth": 1280,
+    "viewportHeight": 631,
+    "outerWidth": 1280,
+    "outerHeight": 752,
+    "scrollX": 0,
+    "scrollY": 0
+  },
+  "timezone": {
+    "timezone": "Etc/GMT-8",
+    "timezoneOffset": -480,
+    "timezoneOffsetHours": 8,
+    "localTime": "2026/1/19 08:57:51",
+    "localDate": "2026/1/19",
+    "localTimeString": "08:57:51",
+    "utcTime": "Mon, 19 Jan 2026 00:57:51 GMT"
+  },
+  "language": {
+    "language": "zh-CN",
+    "languageCode": "zh",
+    "countryCode": "CN",
+    "languages": [
+      "zh-CN",
+      "zh"
+    ],
+    "locale": "zh-CN"
+  },
+  "connection": {
+    "effectiveType": "4g",
+    "downlink": 0.85,
+    "rtt": 150,
+    "saveData": false,
+    "type": "未知"
+  },
+  "features": {
+    "localStorage": true,
+    "sessionStorage": true,
+    "indexedDB": true,
+    "geolocation": true,
+    "serviceWorker": true,
+    "webWorker": true,
+    "webSocket": true,
+    "webGL": true,
+    "webGL2": true,
+    "touchEvents": false,
+    "pointerEvents": true,
+    "fetch": true,
+    "promise": true,
+    "asyncFunction": true
+  },
+  "fingerprint": {
+    "canvas": {
+      "supported": true,
+      "fingerprint": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACWCAYAAABkW7XSAAAQAElEQVR4AeyaCXQUVdbHb/WSpLOyhS...",
+      "fingerprintHash": "370831f"
+    },
+    "webgl": {
+      "supported": true,
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxVertexAttribs": 16,
+      "maxViewportDims": {
+        "0": 32767,
+        "1": 32767
+      },
+      "aliasedLineWidthRange": {
+        "0": 1,
+        "1": 1
+      },
+      "aliasedPointSizeRange": {
+        "0": 1,
+        "1": 1024
+      },
+      "unmaskedVendor": "Google Inc. (Intel)",
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "performance": {
+    "supported": true,
+    "navigation": {
+      "type": 0,
+      "redirectCount": 0
+    },
+    "timing": {
+      "domContentLoaded": 232,
+      "loadComplete": 243,
+      "dnsTime": 0,
+      "connectTime": 2,
+      "requestTime": 28,
+      "responseTime": 2,
+      "domProcessingTime": 11
+    },
+    "memory": {
+      "usedJSHeapSize": 13483177,
+      "totalJSHeapSize": 18281433,
+      "jsHeapSizeLimit": 4294967296
+    }
+  },
+  "misc": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "cookieEnabled": true,
+    "maxTouchPoints": 0,
+    "referer": "直接访问",
+    "url": {
+      "full": "http://localhost:3099/",
+      "protocol": "http:",
+      "host": "localhost:3099",
+      "hostname": "localhost",
+      "pathname": "/",
+      "search": ""
+    }
+  }
+}
+
+================================================================================
